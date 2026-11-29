@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://c0rrnf1nucevl"]
+
+[ext_resource type="PackedScene" uid="uid://b005qcax5ilt8" path="res://scenes/entidades/player.tscn" id="1_2gqm3"]
+[ext_resource type="PackedScene" uid="uid://dshrfmdn3lji" path="res://scenes/debug/debug_grid.tscn" id="2_3r2dd"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_voie2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(63, 772)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_oueef"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lyynx"]
+size = Vector2(1245.1875, 50)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_27qbu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l8g3u"]
+size = Vector2(1240.375, 72)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_yf5fn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qclvd"]
+size = Vector2(89, 641.5)
+
+[node name="teste" type="Node2D" unique_id=722443826]
+
+[node name="Node2D" type="Node2D" parent="." unique_id=833645819]
+
+[node name="player" parent="Node2D" unique_id=40197488 instance=ExtResource("1_2gqm3")]
+position = Vector2(71, 9)
+
+[node name="Node2D2" type="Node2D" parent="." unique_id=1716624968]
+
+[node name="StaticBody2D4" type="StaticBody2D" parent="Node2D2" unique_id=1929893170]
+physics_material_override = SubResource("PhysicsMaterial_voie2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D2/StaticBody2D4" unique_id=350891269]
+position = Vector2(-31.5, 336)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="Node2D2" unique_id=1782313752]
+physics_material_override = SubResource("PhysicsMaterial_oueef")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D2/StaticBody2D3" unique_id=470787134]
+position = Vector2(622.59375, -25)
+shape = SubResource("RectangleShape2D_lyynx")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Node2D2" unique_id=632488137]
+physics_material_override = SubResource("PhysicsMaterial_27qbu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D2/StaticBody2D" unique_id=1160404334]
+position = Vector2(616, 684)
+shape = SubResource("RectangleShape2D_l8g3u")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="Node2D2" unique_id=938376083]
+physics_material_override = SubResource("PhysicsMaterial_yf5fn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D2/StaticBody2D2" unique_id=1864427576]
+position = Vector2(1196.5, 324.25)
+shape = SubResource("RectangleShape2D_qclvd")
+
+[node name="Node2D3" type="Node2D" parent="." unique_id=707033930]
+
+[node name="debug_grid" parent="Node2D3" unique_id=1811023931 instance=ExtResource("2_3r2dd")]
