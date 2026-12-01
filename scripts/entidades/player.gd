@@ -38,10 +38,10 @@ func atualizacao_posicao_grid():
 func _ready() -> void:
 	atualizacao_posicao_grid()
 	last_grid_position_int = grid_position_int
-	print("Position: ", position)
-	print("Global position: ", global_position)
-	print("Grid: ", grid_position_int)
-	print("Last grid: ", last_grid_position_int)
+	#print("Position: ", position)
+	#print("Global position: ", global_position)
+	#print("Grid: ", grid_position_int)
+	#print("Last grid: ", last_grid_position_int)
 func _process(delta: float) -> void:
 	pass	
 func _physics_process(delta: float) -> void:
