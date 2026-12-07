@@ -1,8 +1,11 @@
 [gd_scene format=3 uid="uid://c0rrnf1nucevl"]
 
 [ext_resource type="PackedScene" uid="uid://b005qcax5ilt8" path="res://scenes/entidades/player.tscn" id="1_2gqm3"]
+[ext_resource type="Script" uid="uid://xjpcs34i8bsd" path="res://scripts/teste.gd" id="1_dp01m"]
 [ext_resource type="PackedScene" uid="uid://dshrfmdn3lji" path="res://scenes/debug/debug_grid.tscn" id="2_3r2dd"]
 [ext_resource type="PackedScene" uid="uid://dhegkjfvbhuq1" path="res://scenes/sistemas/gerenciador_posicional.tscn" id="3_3r2dd"]
+[ext_resource type="PackedScene" uid="uid://pcshf7u4uwyw" path="res://scenes/componentes/componente_posicional.tscn" id="4_6cgey"]
+[ext_resource type="Script" uid="uid://cm8iiakiinm11" path="res://scripts/entidades/entidade_teste.gd" id="5_8cswh"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_voie2"]
 
@@ -24,12 +27,17 @@ size = Vector2(1240.375, 72)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qclvd"]
 size = Vector2(89, 641.5)
 
-[node name="teste" type="Node2D" unique_id=722443826]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_57qmd"]
+size = Vector2(18, 18)
 
-[node name="Player" type="Node2D" parent="." unique_id=833645819]
+[node name="teste" type="Node" unique_id=199548140]
+script = ExtResource("1_dp01m")
 
-[node name="player" parent="Player" unique_id=40197488 instance=ExtResource("1_2gqm3")]
-position = Vector2(71, 9)
+[node name="gerenciador_posicional" parent="." unique_id=931400291 instance=ExtResource("3_3r2dd")]
+
+[node name="Player" parent="." unique_id=1695822146 instance=ExtResource("1_2gqm3")]
+position = Vector2(9, 9)
+speed = 100
 
 [node name="Colisores" type="Node2D" parent="." unique_id=1716624968]
 
@@ -61,12 +69,15 @@ physics_material_override = SubResource("PhysicsMaterial_yf5fn")
 position = Vector2(1196.5, 324.25)
 shape = SubResource("RectangleShape2D_qclvd")
 
-[node name="Debug_Grid" type="Node2D" parent="." unique_id=707033930]
+[node name="debug_grid" parent="." unique_id=1811023931 instance=ExtResource("2_3r2dd")]
 
-[node name="debug_grid" parent="Debug_Grid" unique_id=1811023931 instance=ExtResource("2_3r2dd")]
+[node name="entidade_teste" type="StaticBody2D" parent="." unique_id=199831724]
+position = Vector2(32, 10)
+script = ExtResource("5_8cswh")
 
-[node name="Gerenciador_Posicional" type="Node2D" parent="." unique_id=277045829]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="entidade_teste" unique_id=785122635]
+position = Vector2(-222, 13)
+shape = SubResource("RectangleShape2D_57qmd")
+debug_color = Color(0.51607627, 0.14923167, 0.33984196, 0.41960785)
 
-[node name="Node2D" parent="Gerenciador_Posicional" unique_id=883664642 instance=ExtResource("3_3r2dd")]
-
-[node name="entidade_teste" type="Node2D" parent="." unique_id=1563913375]
+[node name="componente_posicional" parent="entidade_teste" unique_id=903459116 instance=ExtResource("4_6cgey")]
