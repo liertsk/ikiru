@@ -1,0 +1,229 @@
+
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111311">
+  <meta name="description" content="Ikiru — protótipo técnico de jogo desenvolvido em Godot.">
+  <title>ikiru — protótipo técnico</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="wordmark" href="#inicio">ikiru<span>.</span></a>
+    <nav aria-label="Navegação principal">
+      <a href="#proposta">Proposta</a>
+      <a href="#arquitetura">Arquitetura</a>
+      <a href="#sistemas">Sistemas</a>
+      <a href="#processo">Processo</a>
+      <a href="#limites">Limitações</a>
+    </nav>
+    <a class="repo-link" href="https://github.com/liertsk/ikiru" target="_blank" rel="noreferrer">Repositório ↗</a>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-copy">
+        <p class="eyebrow">PROJETO ACADÊMICO · GODOT ENGINE</p>
+        <h1>Persistir<br><em>é continuar.</em></h1>
+        <p class="lead">Um protótipo técnico de jogo top-down inspirado em <i>Eu Sou a Lenda</i>, desenvolvido para investigar estruturas de movimentação, ocupação espacial e organização de sistemas.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#sistemas">Explorar o protótipo</a>
+          <a class="text-link" href="https://github.com/liertsk/ikiru" target="_blank" rel="noreferrer">Ver código-fonte ↗</a>
+        </div>
+      </div>
+      <div class="hero-note">
+        <span class="note-index">01 / 06</span>
+        <p>“Desespero travestido de esperança.”</p>
+        <span class="note-caption">Eixo conceitual do projeto</span>
+      </div>
+    </section>
+
+    <section class="intro section" id="proposta">
+      <div class="section-heading">
+        <p class="eyebrow">01 — A PROPOSTA</p>
+        <h2>Uma ideia em<br><em>transformação.</em></h2>
+      </div>
+      <div class="prose">
+        <p><i>ikiru</i> começou como a proposta de um jogo de sobrevivência top-down inspirado no romance <i>Eu Sou a Lenda</i>. Seu ponto de partida temático é a permanência: continuar vivendo mesmo quando a própria sobrevivência entra em contradição com aquilo que dá sentido à existência.</p>
+        <p>Durante o desenvolvimento, o escopo precisou ser reorganizado. Em vez de apresentar uma experiência de jogo incompleta como se estivesse finalizada, esta entrega documenta o resultado efetivamente construído: um protótipo técnico que concentra o trabalho em movimentação por grid e gerenciamento de ocupação espacial.</p>
+        <div class="callout">
+          <span>RECORTE DA ENTREGA</span>
+          <strong>Demonstrar estruturas funcionais, decisões de implementação e seus limites — não simular um jogo completo.</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="dark-section section" id="arquitetura">
+      <div class="section-heading">
+        <p class="eyebrow">02 — ARQUITETURA</p>
+        <h2>Responsabilidades<br><em>separadas.</em></h2>
+        <p class="section-sub">A organização atual distingue a entidade do componente que acompanha sua posição e do sistema que administra o espaço compartilhado.</p>
+      </div>
+
+      <div class="architecture">
+        <article class="arch-card">
+          <span class="arch-number">A</span>
+          <h3>Entidade</h3>
+          <p>Objeto presente na cena, como o jogador ou uma entidade de teste. Mantém sua própria representação e comportamento físico.</p>
+          <small>PLAYER · ENTIDADE_TESTE</small>
+        </article>
+        <div class="arch-connector">↔</div>
+        <article class="arch-card">
+          <span class="arch-number">B</span>
+          <h3>Componente posicional</h3>
+          <p>Associado à entidade. Converte a posição global em coordenadas de grid e solicita a sincronização da posição lógica.</p>
+          <small>ComponentePosicional</small>
+        </article>
+        <div class="arch-connector">↔</div>
+        <article class="arch-card">
+          <span class="arch-number">C</span>
+          <h3>Gerenciador posicional</h3>
+          <p>Centraliza os grids e os registros de ocupação. Valida posições e controla operações de movimentação e transferência.</p>
+          <small>GerenciadorPosicional</small>
+        </article>
+      </div>
+
+      <figure class="evidence wide">
+        <img src="imagens/cena_teste.jpeg" alt="Cena de teste no editor Godot" loading="lazy">
+        <figcaption>Ambiente de demonstração: cena de teste e organização dos nós no editor Godot.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section" id="sistemas">
+      <div class="section-heading">
+        <p class="eyebrow">03 — SISTEMAS IMPLEMENTADOS</p>
+        <h2>O que existe<br><em>de fato.</em></h2>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature">
+          <span class="feature-index">01</span>
+          <h3>Movimentação</h3>
+          <p>Movimentação do jogador em duas dimensões, com leitura de ações direcionais e deslocamento físico.</p>
+        </article>
+        <article class="feature">
+          <span class="feature-index">02</span>
+          <h3>Conversão para grid</h3>
+          <p>O componente posicional calcula a célula correspondente à posição global da entidade, considerando o tamanho configurado da célula.</p>
+        </article>
+        <article class="feature">
+          <span class="feature-index">03</span>
+          <h3>Ocupação espacial</h3>
+          <p>O gerenciador registra entidades em células, consulta disponibilidade e impede que duas entidades ocupem a mesma célula lógica.</p>
+        </article>
+        <article class="feature">
+          <span class="feature-index">04</span>
+          <h3>Sincronização</h3>
+          <p>O componente detecta mudanças de célula e solicita ao gerenciador a atualização do registro, confirmando a posição quando aceita.</p>
+        </article>
+      </div>
+
+      <div class="gallery">
+        <figure class="evidence">
+          <img src="imagens/estrutura_da_cena.jpeg" alt="Estrutura da cena e saída dos testes no Godot" loading="lazy">
+          <figcaption>Estrutura da cena de teste e saída do Output com os testes posicionais.</figcaption>
+        </figure>
+        <figure class="evidence">
+          <img src="imagens/gerenciador_posicional.jpeg" alt="Código do gerenciador posicional" loading="lazy">
+          <figcaption>Gerenciador posicional — registro, consulta e movimentação de entidades.</figcaption>
+        </figure>
+        <figure class="evidence">
+          <img src="imagens/componente_posicional.jpeg" alt="Código do componente posicional" loading="lazy">
+          <figcaption>Componente posicional — acompanhamento e sincronização da célula.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="test-section section">
+      <div class="test-copy">
+        <p class="eyebrow">04 — VERIFICAÇÃO</p>
+        <h2>Testes<br><em>posicionais.</em></h2>
+        <p>O ambiente de teste executa verificações básicas sobre o registro e a movimentação das entidades. Na execução documentada, os cinco casos abaixo foram aprovados.</p>
+        <ul class="test-list">
+          <li><span>01</span> Registro inicial das entidades <b>PASSOU</b></li>
+          <li><span>02</span> Componente em entidades diferentes <b>PASSOU</b></li>
+          <li><span>03</span> Movimentação para célula livre <b>PASSOU</b></li>
+          <li><span>04</span> Recusa de célula ocupada <b>PASSOU</b></li>
+          <li><span>05</span> Proteção contra registro duplicado <b>PASSOU</b></li>
+        </ul>
+      </div>
+      <div class="test-image">
+        <p class="test-evidence-note">Evidência dos testes disponível na captura da estrutura da cena acima.</p>
+      </div>
+    </section>
+
+    <section class="section process-section" id="processo">
+      <div class="section-heading">
+        <p class="eyebrow">05 — PROCESSO</p>
+        <h2>Construção<br><em>incremental.</em></h2>
+      </div>
+      <div class="timeline">
+        <article>
+          <span>ETAPA 01</span>
+          <h3>Estrutura inicial</h3>
+          <p>Organização do projeto, cenas e diretórios para separar entidades, componentes, sistemas e recursos de demonstração.</p>
+        </article>
+        <article>
+          <span>ETAPA 02</span>
+          <h3>Movimentação e grid</h3>
+          <p>Implementação da movimentação do jogador e de uma representação preliminar do grid.</p>
+        </article>
+        <article>
+          <span>ETAPA 03</span>
+          <h3>Ocupação espacial</h3>
+          <p>Criação do gerenciamento de células e do registro das entidades no espaço lógico.</p>
+        </article>
+        <article>
+          <span>ETAPA 04</span>
+          <h3>Componente e validação</h3>
+          <p>Separação do acompanhamento posicional em componente reutilizável e criação de testes técnicos.</p>
+        </article>
+      </div>
+      <p class="repo-cta">O histórico de alterações e os arquivos do projeto podem ser consultados no <a href="https://github.com/liertsk/ikiru" target="_blank" rel="noreferrer">repositório no GitHub ↗</a>.</p>
+    </section>
+
+    <section class="limits-section section" id="limites">
+      <div class="section-heading">
+        <p class="eyebrow">06 — LIMITAÇÕES E CONTINUIDADE</p>
+        <h2>O protótipo<br><em>não é o jogo final.</em></h2>
+      </div>
+      <div class="limits-content">
+        <p>O escopo original previa outras camadas de jogo que não foram concluídas nesta entrega. Elas permanecem como possibilidades de continuidade, não como funcionalidades disponíveis.</p>
+        <div class="limit-columns">
+          <div>
+            <h3>Implementado</h3>
+            <ul>
+              <li>Movimentação básica do jogador</li>
+              <li>Grid e conversão de coordenadas</li>
+              <li>Registro e consulta de ocupação</li>
+              <li>Movimentação lógica entre células</li>
+              <li>Componente posicional reutilizável</li>
+              <li>Testes básicos do sistema posicional</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Não implementado</h3>
+            <ul>
+              <li>Combate e comportamento de inimigos</li>
+              <li>Interações e coleta de recursos</li>
+              <li>Sistema de tempo e ciclo de jogo</li>
+              <li>Ferimentos e tratamento</li>
+              <li>Defesa da casa e progressão</li>
+              <li>Experiência completa de sobrevivência</li>
+            </ul>
+          </div>
+        </div>
+        <p class="closing">O resultado é uma base técnica parcial. Seu valor nesta etapa está nas estruturas construídas, nas responsabilidades que começam a ser delimitadas e na possibilidade de evoluí-las sem confundir planejamento com implementação.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="wordmark" href="#inicio">ikiru<span>.</span></a>
+    <p>Protótipo técnico acadêmico · Desenvolvido em Godot Engine</p>
+    <a href="https://github.com/liertsk/ikiru" target="_blank" rel="noreferrer">GitHub ↗</a>
+  </footer>
+</body>
+</html>

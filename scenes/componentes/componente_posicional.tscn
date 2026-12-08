@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://pcshf7u4uwyw"]
+
+[ext_resource type="Script" uid="uid://bcvxrqs6gacd6" path="res://scripts/componentes/componente_posicional.gd" id="1_mnmxv"]
+
+[node name="componente_posicional" type="Node" unique_id=903459116]
+script = ExtResource("1_mnmxv")

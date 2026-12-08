@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dhegkjfvbhuq1"]
+
+[ext_resource type="Script" uid="uid://c4fdyocstkiun" path="res://scripts/sistemas/gerenciador_posicional.gd" id="1_fk3pv"]
+
+[node name="gerenciador_posicional" type="Node" unique_id=931400291]
+script = ExtResource("1_fk3pv")

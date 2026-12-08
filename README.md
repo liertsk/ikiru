@@ -1,74 +1,53 @@
 # Ikiru
 
-Projeto acadêmico de desenvolvimento de um jogo de sobrevivência com perspectiva top-down, desenvolvido em Godot como atividade da disciplina: Fundamentos de Sistema de Informação. O projeto utiliza *Eu Sou a Lenda*, de Richard Matheson, como obra de referência.
+Projeto acadêmico de desenvolvimento de um jogo com perspectiva top-down, desenvolvido em Godot para a disciplina de **Fundamentos de Sistemas de Informação**. Utiliza *Eu Sou a Lenda*, de Richard Matheson, como referência literária.
+
+Atualmente, o projeto consiste em um **protótipo técnico** que demonstra a implementação inicial de movimentação e gerenciamento espacial por grids. A proposta original do jogo orienta o desenvolvimento, mas nem todas as mecânicas planejadas foram implementadas nesta versão.
 
 ## Conceito
 
-*Ikiru* é um jogo de sobrevivência top-down centrado na relação entre permanência, vontade e necessidade de sobreviver.
+*Ikiru* é concebido como um jogo de sobrevivência centrado na relação entre permanência, vontade e necessidade de sobreviver.
 
-A experiência é estruturada em ciclos nos quais o jogador precisa administrar suas ações, explorar ambientes, obter recursos, lidar com ameaças e retornar à própria casa. A sobrevivência não depende apenas da capacidade de enfrentar perigos, mas também das decisões tomadas sobre quando agir, quanto tempo permanecer em determinado lugar e quais riscos aceitar.
+A proposta busca explorar a tensão entre preservar as condições necessárias para continuar vivo e os custos que essa própria preservação impõe ao personagem.
 
-A proposta busca explorar a tensão entre a preservação das condições necessárias para continuar vivo e os custos que essa própria preservação impõe ao personagem.
+A experiência originalmente planejada é organizada em ciclos nos quais o jogador administra suas ações, explora ambientes, obtém recursos, enfrenta ameaças e retorna à própria casa. A sobrevivência não depende apenas da capacidade de enfrentar perigos, mas também das decisões sobre quando agir, quanto tempo permanecer em determinado lugar e quais riscos aceitar.
 
-## Estrutura da experiência
+## Proposta original de experiência
 
-O jogo combina três formas principais de interação:
+O planejamento inicial combina três formas principais de interação:
 
-- **Exploração local:** movimentação em espaços organizados em grids implícitos, com deslocamento por células e interação com elementos do ambiente.
+- **Exploração local:** movimentação em espaços organizados em grids, com deslocamento por células e interação com elementos do ambiente.
 - **Planejamento e deslocamento:** escolha de destinos e atividades por meio de um mapa geral e de opções contextuais.
 - **Encontros e ameaças:** situações de perigo que podem exigir fuga, posicionamento ou combate.
 
-A exploração local é baseada em movimentação discreta. Em ambientes sem ameaças, o jogador pode investigar e interagir com o espaço. Quando há inimigos, os deslocamentos passam a provocar respostas dos adversários, criando uma dinâmica de perseguição e posicionamento.
+O ciclo de jogo foi concebido em torno da disponibilidade de ações, do tempo de permanência e das consequências das decisões. A casa funcionaria como ponto de partida e retorno, permitindo administrar recursos, tratar ferimentos e preparar a próxima expedição.
 
-## Ciclo de jogo
+Esses elementos representam a direção de design do projeto, não funcionalidades integralmente disponíveis no protótipo atual.
 
-O ciclo de jogo é organizado em torno da relação entre disponibilidade de ações, tempo de permanência e consequências das decisões.
+## Estado atual do projeto
 
-A casa funciona como ponto de partida e retorno. A partir dela, o jogador pode selecionar destinos, realizar atividades e buscar recursos.
+O desenvolvimento concentrou-se inicialmente na construção de uma base técnica para representar entidades em espaços organizados por grids.
 
-As expedições possuem custos de deslocamento e limites de permanência. O tempo gasto em um ambiente influencia as condições do retorno, enquanto determinadas ações podem consumir ou comprometer o tempo disponível.
+Até o momento, foram implementados:
 
-Ao retornar, o jogador pode administrar recursos, tratar ferimentos e preparar a casa para o próximo período.
+- **Movimentação básica do jogador:** deslocamento em quatro direções, com controle de velocidade e restrição de entradas direcionais simultâneas.
+- **Sistema de grid:** representação de posições por coordenadas inteiras e conversão entre posição global e células.
+- **Gerenciador posicional:** estrutura central responsável por criar grids, consultar posições, controlar ocupação e movimentar entidades entre células.
+- **Componente posicional:** componente reutilizável associado às entidades, responsável por acompanhar e sincronizar sua posição lógica com o gerenciador.
+- **Controle de ocupação:** validação de células disponíveis, recusa de ocupações indevidas e proteção contra registros duplicados.
+- **Testes funcionais:** verificações de registro, reutilização do componente, movimentação, ocupação e prevenção de registros duplicados.
 
-## Sistemas previstos para o MVP
+O projeto também possui uma cena de demonstração e estruturas de teste utilizadas para verificar o comportamento dos sistemas implementados. Elas fazem parte do material técnico do protótipo e não representam uma fase completa do jogo.
 
-O MVP pretende apresentar uma versão simplificada de todas as camadas fundamentais da experiência:
+## Arquitetura e organização
 
-- **Movimentação por grid:** deslocamento discreto em quatro direções, com ocupação de células e obstáculos.
-- **Interações contextuais:** pontos de interesse que apresentam opções de ações disponíveis.
-- **Navegação entre ambientes:** casa, ambiente externo e mapa geral para seleção de destinos.
-- **Gerenciamento de tempo:** disponibilidade diária de ações e temporizador de permanência nos ambientes.
-- **Recursos:** coleta, utilização e administração de itens necessários à sobrevivência.
-- **Inimigos:** comportamento básico de detecção, aproximação e perseguição.
-- **Combate:** encontros em turnos com ações de ataque e defesa, acompanhadas de uma mecânica simples de timing.
-- **Ferimentos:** consequências físicas específicas que afetam as capacidades do personagem e podem persistir entre os ciclos.
-- **Tratamento:** utilização de recursos para lidar com ferimentos.
-- **Preparação e defesa da casa:** administração simplificada de pontos vulneráveis e resposta a ameaças durante a noite.
-- **Persistência:** manutenção de alterações relevantes nos ambientes, recursos, ferimentos e estado da casa entre os ciclos.
+A implementação procura separar as responsabilidades entre entidades, componentes e sistemas compartilhados.
 
-## Limites do MVP
+O gerenciador posicional centraliza o controle das posições e da ocupação dos grids. As entidades utilizam componentes posicionais para se comunicar com esse sistema, evitando concentrar toda a lógica espacial nos scripts individuais de cada entidade.
 
-O objetivo é demonstrar a integração entre os sistemas, não desenvolver uma simulação extensa de sobrevivência.
+Essa separação estabelece uma base reutilizável para futuras entidades e ambientes, sem exigir que cada uma implemente seu próprio mecanismo de controle de ocupação.
 
-Por isso, o escopo inicial prioriza:
-
-- Poucos ambientes, com funções bem definidas.
-- Quantidade reduzida de recursos e interações.
-- Comportamento limitado de inimigos.
-- Combate com poucas ações e regras claras.
-- Conjunto restrito de ferimentos e consequências.
-- Defesa da casa baseada em poucas possibilidades de preparação.
-- Um ciclo jogável que permita observar as consequências das decisões e a continuidade da experiência.
-
-Sistemas complexos de geração procedural, grandes mapas, árvores extensas de habilidades, inventários elaborados e múltiplas categorias de inimigos não fazem parte das prioridades do MVP.
-
-## Tecnologias
-
-- **Engine:** Godot
-- **Linguagem:** GDScript
-- **Versionamento:** Git e GitHub
-
-## Estrutura do projeto
+### Estrutura do projeto
 
 ```text
 projeto/
@@ -76,21 +55,88 @@ projeto/
 ├── assets/       # Recursos visuais, sonoros e fontes
 ├── docs/         # Documentação do projeto
 ├── resources/    # Recursos e configurações reutilizáveis
-├── scenes/       # Cenas do jogo
-└── scripts/      # Scripts e lógica do jogo
+├── scenes/       # Cenas do projeto e demonstrações
+└── scripts/      # Scripts e lógica dos sistemas
 ```
+
+### Sistemas posicionais
+
+A estrutura espacial possui duas partes principais:
+
+- **GerenciadorPosicional:** mantém os grids e os registros de ocupação das entidades.
+- **ComponentePosicional:** acompanha a posição de uma entidade e solicita ao gerenciador a atualização de sua posição lógica.
+
+O gerenciador foi concebido para trabalhar com grids identificados por nomes, permitindo que diferentes espaços sejam representados dentro da mesma estrutura.
+
+A posição física de uma entidade e sua posição lógica no grid são acompanhadas separadamente. Essa distinção permite que o controle espacial não dependa exclusivamente da movimentação física do objeto.
+
+## Testes e validação
+
+Os sistemas posicionais foram submetidos a testes funcionais em uma cena de demonstração.
+
+Resultados registrados:
+
+| Teste | Resultado |
+|---|---|
+| Registro inicial das entidades | Aprovado |
+| Componente em diferentes entidades | Aprovado |
+| Movimentação para célula livre | Aprovado |
+| Recusa de ocupação de célula ocupada | Aprovado |
+| Proteção contra registro duplicado | Aprovado |
+
+Os cinco testes foram concluídos com sucesso na execução registrada.
+
+Esses resultados validam os comportamentos específicos testados, mas não representam uma validação completa de todos os cenários possíveis ou de todas as funcionalidades planejadas.
+
+## Funcionalidades planejadas e não implementadas
+
+O planejamento original do MVP previa a integração de diferentes camadas de jogabilidade. Entretanto, elas não foram concluídas nesta versão.
+
+Entre os sistemas ainda previstos estão:
+
+- Interações contextuais com elementos do ambiente.
+- Navegação entre ambientes e mapa geral.
+- Gerenciamento de tempo e disponibilidade de ações.
+- Coleta e gerenciamento de recursos.
+- Comportamento de detecção e perseguição de inimigos.
+- Sistema de combate.
+- Ferimentos e tratamentos.
+- Preparação e defesa da casa.
+- Persistência do estado do jogo entre ciclos.
+- Implementação do ciclo completo de jogo.
+
+A existência de uma base posicional não significa que navegação, exploração, combate ou comportamento de inimigos já estejam disponíveis. Esses sistemas dependem de implementações posteriores.
+
+## Tecnologias
+
+- **Engine:** Godot 4.7.2
+- **Linguagem:** GDScript
+- **Renderização:** Compatibility
+- **Versionamento:** Git e GitHub
+- **Exportação:** preset Web configurado; execução da versão exportada ainda não validada.
 
 ## Organização do desenvolvimento
 
 O desenvolvimento é organizado por meio de GitHub Issues e GitHub Projects.
 
-- `main`: versão estável do projeto.
-- `dev`: branch de desenvolvimento.
+O versionamento utiliza duas branches principais:
 
-As tarefas são divididas em etapas de planejamento, implementação do MVP, refinamento e entrega.
+- `main`: versão integrada do projeto.
+- `dev`: branch de desenvolvimento e integração das implementações.
+
+As alterações são registradas por commits associados às etapas de desenvolvimento.
+
+## Como abrir o projeto
+
+1. Instale o Godot 4.7.2 ou uma versão compatível.
+2. Clone o repositório.
+3. Abra o Godot e importe o projeto selecionando o arquivo `project.godot`.
+4. Execute as cenas disponíveis pelo editor para explorar as demonstrações técnicas.
+
+A cena de demonstração e os testes posicionais permitem observar e verificar os sistemas atualmente implementados.
 
 ## Referência
 
-*Eu Sou a Lenda*, de Richard Matheson.
+Matheson, Richard. *Eu Sou a Lenda*.
 
-O livro constitui a referência literária para o desenvolvimento conceitual do projeto.
+A obra constitui a referência literária para o desenvolvimento conceitual de *Ikiru*.
