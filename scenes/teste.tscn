@@ -72,11 +72,10 @@ shape = SubResource("RectangleShape2D_qclvd")
 [node name="debug_grid" parent="." unique_id=1811023931 instance=ExtResource("2_3r2dd")]
 
 [node name="entidade_teste" type="StaticBody2D" parent="." unique_id=199831724]
-position = Vector2(32, 10)
+position = Vector2(82, 48)
 script = ExtResource("5_8cswh")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="entidade_teste" unique_id=785122635]
-position = Vector2(-222, 13)
 shape = SubResource("RectangleShape2D_57qmd")
 debug_color = Color(0.51607627, 0.14923167, 0.33984196, 0.41960785)
 
